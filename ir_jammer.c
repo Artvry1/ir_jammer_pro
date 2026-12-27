@@ -398,7 +398,7 @@ static bool jammer_view_input(InputEvent* event, void* context) {
     IrJammer* app = context;
     Jammer* j = app->jammer;
 
-    if(event->type == InputTypeRelease) return;
+    if(event->type == InputTypeRelease) return false;
 
     switch(event->key) {
     case InputKeyUp:
