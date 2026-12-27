@@ -7,7 +7,6 @@
 #include <gui/elements.h>
 #include <input/input.h>
 #include <notification/notification.h>
-#include <notification/notification_app.h>
 #include <notification/notification_messages.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -447,7 +446,7 @@ static void jammer_view_input(InputEvent* event, void* context) {
             break;
         }
         if(restart && j->running) j->stop_request = true;
-        notification_app_play_sync(app->notification, &sequence_jam_click);
+        notification_message_block(app->notification, &sequence_jam_click);
         jammer_request_redraw(app);
         break;
     }
@@ -456,9 +455,9 @@ static void jammer_view_input(InputEvent* event, void* context) {
         j->stop_request = true; // clean (re)start or stop of the engine
         if(j->running) {
             app->tick = 0;
-            notification_app_play_sync(app->notification, &sequence_jam_start);
+            notification_message_block(app->notification, &sequence_jam_start);
         } else {
-            notification_app_play_sync(app->notification, &sequence_jam_stop);
+            notification_message_block(app->notification, &sequence_jam_stop);
         }
         jammer_request_redraw(app);
         break;
